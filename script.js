@@ -51,25 +51,11 @@ function generateCard() {
         medical: medical
     };
 
-    let qrText;
+    let emergencyURL = new URL("https://taseer-ali.github.io/LifeTag/emergency.html");
 
-    if (location.protocol === "https:" || location.protocol === "http:") {
+emergencyURL.hash = encodeURIComponent(JSON.stringify(data));
 
-        let emergencyURL = new URL("emergency.html", window.location.href);
-
-        emergencyURL.hash = encodeURIComponent(JSON.stringify(data));
-
-        qrText = emergencyURL.href;
-
-    } else {
-
-        qrText = "LifeTag Emergency ID\n"
-            + "Name: " + name + "\n"
-            + "Blood Group: " + blood + "\n"
-            + "Emergency Contact: " + contact + "\n"
-            + "Contact Person: " + person + "\n"
-            + "Medical Information: " + medical;
-    }
+let qrText = emergencyURL.href;
 
     document.getElementById("qrcode").innerHTML = "";
 
