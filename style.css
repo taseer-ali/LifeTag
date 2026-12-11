@@ -1,0 +1,265 @@
+
+body {
+    background-color: #f4f6f9;
+    font-family: Arial, sans-serif;
+    color: #101827;
+    margin: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    background-color: #101827;
+    padding: 18px 0;
+    color: white;
+}
+
+.brand {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.brand:hover {
+    color: #ff6b6b;
+}
+
+.hero {
+    background: linear-gradient(135deg, #fce8e8, #ffffff);
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.hero h1 {
+    font-size: 44px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #555555;
+    font-size: 18px;
+}
+
+.hero .btn {
+    padding: 12px 25px;
+    margin-top: 10px;
+}
+
+.form-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+}
+
+.form-box h2 {
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.form-box label {
+    font-weight: bold;
+    margin-bottom: 6px;
+    font-size: 14px;
+}
+
+.form-control,
+.form-select {
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 5px rgba(220, 53, 69, 0.3);
+}
+
+.privacy-note {
+    background-color: #fff3cd;
+    color: #664d03;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.life-card {
+    background-color: #101827;
+    color: white;
+    padding: 30px;
+    border-radius: 18px;
+    border-top: 6px solid #dc3545;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    margin-top: 15px;
+    overflow-wrap: anywhere;
+}
+
+.card-heading {
+    text-align: center;
+}
+
+.card-heading h3 {
+    font-size: 32px;
+    font-weight: bold;
+    color: #ff6b6b;
+}
+
+.card-heading p {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.life-card small {
+    color: #a8b2c3;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.life-card h2 {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+#cardBlood {
+    color: #ff6b6b;
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.life-card p {
+    margin-bottom: 18px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 15px;
+}
+
+#qrcode img,
+#qrcode canvas {
+    background-color: white;
+    padding: 16px;
+    border-radius: 5px;
+    max-width: 100%;
+    height: auto;
+}
+
+.qr-message {
+    text-align: center;
+    color: #a8b2c3;
+    font-size: 12px;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: bold;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.feature-box {
+    background-color: white;
+    text-align: center;
+    padding: 25px;
+    border-radius: 12px;
+    border-top: 4px solid #dc3545;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.07);
+    height: 100%;
+}
+
+.feature-box h3 {
+    color: #dc3545;
+    font-size: 21px;
+    font-weight: bold;
+}
+
+.feature-box p {
+    color: #555555;
+}
+
+footer {
+    background-color: #101827;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 30px;
+}
+
+footer h4 {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+footer p {
+    color: #a8b2c3;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.emergency-container {
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 15px;
+}
+
+.emergency-title {
+    text-align: center;
+    color: #dc3545;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .hero {
+        padding: 50px 15px;
+    }
+
+    .form-box,
+    .life-card {
+        padding: 20px;
+    }
+
+    .navbar span {
+        font-size: 12px;
+    }
+}
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    #lifeCard,
+    #lifeCard * {
+        visibility: visible;
+    }
+
+    #lifeCard {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 90mm;
+        margin: 0;
+        box-shadow: none;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        break-inside: avoid;
+    }
+}

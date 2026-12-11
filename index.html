@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeTag - Emergency Digital Identity</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="container">
+            <a class="brand" href="#">✚ LifeTag</a>
+            <span>Emergency Digital Identity System</span>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <p>YOUR SAFETY. YOUR IDENTITY.</p>
+        <h1>Be prepared for the unexpected.</h1>
+        <p>Your identity when you can't speak.</p>
+        <a href="#generator" class="btn btn-danger">
+            Create Your LifeTag
+        </a>
+    </header>
+
+    <section class="container py-5" id="generator">
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="form-box">
+
+                    <h2>Create Your LifeTag</h2>
+                    <p>Enter your emergency information.</p>
+
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" class="form-control mb-3"
+                    placeholder="Enter your full name" maxlength="60">
+
+                    <label for="blood">Blood Group</label>
+                    <select id="blood" class="form-select mb-3">
+                        <option>Not specified</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+
+                    <label for="contact">Emergency Contact Number</label>
+                    <input type="tel" id="contact" class="form-control mb-3"
+                    placeholder="03XX-XXXXXXX" maxlength="20">
+
+                    <label for="person">Contact Person</label>
+                    <input type="text" id="person" class="form-control mb-3"
+                    placeholder="Contact person's name" maxlength="60">
+
+                    <label for="medical">Medical Conditions / Allergies (Optional)</label>
+                    <textarea id="medical" class="form-control mb-3"
+                    placeholder="Enter relevant information" maxlength="150"></textarea>
+
+                    <div class="privacy-note">
+                        Your information is not stored in a database.
+                        Anyone with your card or QR code can read the information.
+                        Only include details you wish to share.
+                    </div>
+
+                    <div class="form-check my-3">
+                        <input type="checkbox" class="form-check-input" id="consent">
+
+                        <label for="consent" class="form-check-label">
+                            I agree to share the entered information through my card and QR code.
+                        </label>
+                    </div>
+
+                    <button class="btn btn-danger w-100"
+                    onclick="generateCard()">
+                        Generate LifeTag
+                    </button>
+
+                    <button class="btn btn-outline-secondary w-100 mt-2"
+                    onclick="resetCard()">
+                        Reset Information
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <h2>Card Preview</h2>
+
+                <div id="lifeCard" class="life-card">
+
+                    <div class="card-heading">
+                        <h3>✚ LifeTag</h3>
+                        <p>EMERGENCY IDENTITY CARD</p>
+                    </div>
+
+                    <hr>
+
+                    <small>FULL NAME</small>
+                    <h2 id="cardName">Your Name</h2>
+
+                    <small>BLOOD GROUP</small>
+                    <h3 id="cardBlood">--</h3>
+
+                    <small>EMERGENCY CONTACT</small>
+                    <p id="cardContact">Not provided</p>
+
+                    <small>CONTACT PERSON</small>
+                    <p id="cardPerson">Not provided</p>
+
+                    <small>MEDICAL INFORMATION</small>
+                    <p id="cardMedical">Not provided</p>
+
+                    <div id="qrcode"></div>
+
+                    <p id="qrMessage" class="qr-message"></p>
+
+                    <hr>
+
+                    <small>
+                        Self-reported information.
+                        Verify before medical treatment.
+                    </small>
+
+                </div>
+
+                <button class="btn btn-danger w-100 mt-3"
+                id="downloadButton" onclick="downloadCard()" disabled>
+                    Download LifeTag Card
+                </button>
+
+                <button class="btn btn-outline-dark w-100 mt-2"
+                id="qrButton" onclick="downloadQR()" disabled>
+                    Download QR Code Only
+                </button>
+
+                <button class="btn btn-dark w-100 mt-2"
+                id="printButton" onclick="window.print()" disabled>
+                    Print Emergency Card
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="container py-4">
+
+        <h2 class="text-center mb-4">Why LifeTag?</h2>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h3>Quick Access</h3>
+                    <p>Access essential emergency information by scanning a QR code.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h3>Easy to Carry</h3>
+                    <p>Save your digital card or print it for your wallet.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="feature-box">
+                    <h3>Privacy First</h3>
+                    <p>Choose which optional information you want to share.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <h4>✚ LifeTag</h4>
+        <p>Your identity when you can't speak.</p>
+        <p>Semester Project | Air University Kamra</p>
+        <p>Developed by Taseer Ali</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
